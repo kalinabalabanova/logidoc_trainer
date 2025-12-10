@@ -1,0 +1,1457 @@
+Development Proposal
+Financial Project Management System - FinPM
+Document Number: PROP-2024-FINPM-RAMI-001 Date: December 2024 Recipient: BGO Software Ltd Provider: [Provider Name]
+Table of Contents
+Development Proposal	1
+Financial Project Management System - FinPM	1
+1. Executive Summary	1
+Target Audience	1
+Key Characteristics	1
+2. RAMI 4.0 Architecture Overview	1
+2.1 Three-Dimensional Model	1
+2.2 Layer Responsibilities	2
+3. Asset Layer Implementation	3
+3.1 Employee Asset (AAS-EMPLOYEE)	3
+3.2 Project Asset (AAS-PROJECT)	4
+3.3 Subcontractor Asset (AAS-SUBCONTRACTOR)	5
+3.4 Bank Account Asset (AAS-BANKACCOUNT)	6
+3.5 Sales Order Asset (AAS-SALESORDER)	6
+3.6 Invoice/Cashflow Asset (AAS-CASHFLOW)	7
+3.7 Budget Asset (AAS-BUDGET)	8
+3.8 Company Capacity Asset (AAS-CAPACITY)	8
+3.9 User Asset (AAS-USER)	9
+4. Integration Layer Implementation	10
+4.1 Integration Architecture	10
+4.2 Integration Connectors	11
+4.3 n8n Workflow Specifications	13
+5. Communication Layer Implementation	14
+5.1 API Architecture	14
+5.2 Data Exchange Protocols	14
+5.3 Authentication & Security	14
+5.4 Data Formats	15
+6. Information Layer Implementation	15
+6.1 Database Schema Overview	15
+6.2 Key Database Views	16
+6.3 Stored Procedures & Functions	16
+6.4 Multi-Instance Support	17
+7. Functional Layer Implementation	17
+7.1 Module: Budget & Financial Forecast	17
+7.2 Module: Cashflow Management	18
+7.3 Module: Profit & Loss Analysis	19
+7.4 Module: Projects Management	20
+7.5 Module: Salaries Management	21
+7.6 Module: Subcontractors Management	21
+7.7 Module: Company OPEX & Distribution	22
+7.8 Module: User Management & Security	23
+7.9 Module: Reports & Visualization	24
+7.10 Module: AI Functionalities (Phase 3)	25
+8. Business Layer Implementation	26
+8.1 Business Rules Engine	26
+8.2 KPI Definitions	26
+8.3 Validation Rules	27
+9. Technology Stack	27
+9.1 Backend	27
+9.2 Frontend	28
+9.3 Infrastructure	28
+9.4 AI/ML Stack (Phase 3)	28
+10. Implementation Approach	28
+10.1 Phase Overview	28
+10.2 Deliverables per Phase	30
+11. Business Benefits	30
+11.1 Operational Efficiency	30
+11.2 Financial Control	31
+11.3 Decision Making	31
+11.4 Compliance & Audit	31
+11.5 Scalability	31
+11.6 Return on Investment	31
+12. Conclusion	31
+Key Advantages	32
+Competitive Advantages	32
+
+
+1. Executive Summary
+FinPM (Financial Project Management System) is a specialized web-based platform for financial management and analysis, designed for IT services companies and project-based work. The system integrates financial data from multiple sources and provides a unified environment for managing budgets, cash flows, revenues, expenses, project profitability, and forecasting.
+Target Audience
+	•	Primary: Senior Management of BGO Software Ltd
+	•	Secondary: Financial Managers, CFOs, Project Managers, Accountants, Financial Analysts
+Key Characteristics
+	•	Data Centralization - Automatic import and synchronization from banks, CRM, HR systems, Jira, and accounting systems
+	•	Real-time Analytics - Dynamic dashboards and financial indicator visualizations
+	•	Forecasting - Intelligent algorithms for revenue, expense, and cash flow prediction
+	•	Multi-entity Support - Management of multiple legal entities from a single platform
+	•	Multi-currency Support - BGN, EUR, USD, GBP, CHF with automatic conversion
+
+2. RAMI 4.0 Architecture Overview
+The FinPM system is designed following the RAMI 4.0 (Reference Architecture Model Industrie 4.0) framework, adapted for enterprise financial management.
+2.1 Three-Dimensional Model
+
+
+
+
+
+
+
+2.2 Layer Responsibilities
+Layer
+Responsibility
+FinPM Implementation
+Business
+Business rules, KPIs, compliance
+Financial rules, targets, audit
+Functional
+System capabilities and services
+Modules and their functions
+Information
+Data structures and semantics
+Database schema, views, reports
+Communication
+Data exchange protocols
+REST APIs, SQL, file formats
+Integration
+System connectivity
+n8n workflows, connectors
+Asset
+Physical/logical assets
+Core business objects (AAS)
+
+3. Asset Layer Implementation
+The Asset Layer implements the Administration Shell (AAS) concept for each business object.
+3.1 Employee Asset (AAS-EMPLOYEE)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+JIRAUserName
+Primary Key
+
+EGN
+Personal ID
+
+Company
+Legal Entity
+Properties
+FirstName, LastName
+Employee name
+
+Position
+Job position
+
+Status
+Active/Leave/Terminated
+
+TimeLoggingType
+Billable/Overhead
+
+WorkdayHours
+Standard work hours
+Salary Submodel (Monthly)
+NE1
+Net Salary
+
+SE1
+Social Security
+
+ZTO
+Total Cost
+
+BEN
+Benefits
+
+FTO
+Fixed Monthly
+
+MTO
+Variable Monthly
+
+GTO
+Gross Total with Overhead
+
+CRBGN
+Hourly Rate BGN
+
+CREUR
+Hourly Rate EUR
+Relationships
+→ Projects
+via worklogs
+
+→ Sales Orders
+assignments
+
+→ Company Capacity
+
+Implementation Source: payment_lib.php, pm_personnel table
+3.2 Project Asset (AAS-PROJECT)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+JIRA_KEY
+Primary Key
+
+Project
+Name
+
+Client
+Customer
+Properties
+ContractType
+T&M/Fixed Price/LTC
+
+StartDate, EndDate
+Project duration
+
+Status
+Active/Completed/On Hold
+
+Category
+Project category
+
+IsLTC
+Long-Term Contract flag
+
+Technology Tags
+Technology stack
+Financial Submodel (Monthly)
+DirectCosts
+Direct project costs
+
+DirectIncome
+Direct project income
+
+Invoiced
+Invoiced amount
+
+Ordered
+Ordered amount
+
+CostOfService
+Cost of service
+
+Overhead
+Overhead allocation
+Time Submodel
+WorkedHours
+Total worked hours
+
+People
+Assigned resources
+Relationships
+→ Employees
+workers
+
+→ Subcontractors
+
+
+→ Sales Orders
+
+
+→ Invoices
+
+
+→ Cashflow Items
+
+Implementation Source: project_lib.php, fin_project_by_month, fin_project_pnl tables
+3.3 Subcontractor Asset (AAS-SUBCONTRACTOR)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+JIRAUserName
+Primary Key
+
+FullName
+Full name
+
+Company
+Company name
+Properties
+Type
+Subcontractor/Freelancer
+
+Country
+Country of residence
+
+ContactInfo
+Email, Phone
+
+TimeLoggingType
+Time logging classification
+Contract Submodel
+RateBGN, RateEUR
+Contract rates
+
+WorkdayHours
+Standard work hours
+
+ContractPaymentTermDays
+Payment term in days
+
+PaymentTerms
+Payment terms description
+
+ContractStatus
+Contract status
+
+CostStartDate
+Cost period start
+
+CostEndDate
+Cost period end
+Work Submodel
+LoggedHours
+Monthly logged hours
+
+PlannedHours
+From Sales Orders
+
+HolidayHours
+Holiday hours
+
+WorkHistory
+Historical work data
+Performance Submodel
+PerformanceMetrics
+Performance indicators
+
+CostHistory
+Historical costs
+
+RelatedProjects
+Associated projects
+Relationships
+→ Projects
+
+
+→ Sales Orders
+
+
+→ Invoices
+matching
+
+→ Cashflow
+payments
+Implementation Source: subcontractors_lib.php, hr_subcontractors, hr_subcontractor_rates tables
+3.4 Bank Account Asset (AAS-BANKACCOUNT)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+BANK
+UBB, UBB-Astra
+
+IBAN
+Account IBAN
+
+Company
+Legal entity
+Properties
+Currency
+Account currency
+
+AccountType
+Type of account
+Balance Submodel
+BalanceDate
+Balance date
+
+Amount
+Amount in BGN
+
+AmountEUR
+Amount in EUR
+
+Type
+OB/CB/B
+
+RateBGN
+Exchange rate
+Relationships
+→ Cashflow
+transactions
+Implementation Source: cashflow_lib.php, bank_balances, bank_balances_data tables
+3.5 Sales Order Asset (AAS-SALESORDER)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+salesorderid
+Primary Key
+
+salesorder_no
+Sales order number
+
+JIRA_KEY
+Project reference
+Properties
+Total
+Total amount
+
+FromDate, ToDate
+Order period
+
+Status
+Order status
+Resources Submodel
+JIRAUsername
+Assigned resource
+
+Hours/Days
+Allocated time
+
+Unit
+Time unit
+
+Rate
+Billing rate
+
+BillingPeriodStart
+Billing start date
+Relationships
+→ Project
+
+
+→ Employees/Subcontractors
+
+
+→ Invoices
+
+
+→ Budget
+
+Implementation Source: fin_sales_orders, fin_sales_order_resources tables
+3.6 Invoice/Cashflow Asset (AAS-CASHFLOW)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+ID
+Primary Key
+
+DocID
+External document ID
+
+DocIdentifier
+Document identifier
+
+WorkFlowID
+Workflow reference
+Properties
+Type
+Income/Expense
+
+DocType
+Invoice/SO/CreditNote/...
+
+RecurringType
+Recurring type
+
+Status
+Document status
+Amount Submodel
+Amount, AmountPlanned
+Amounts in BGN
+
+AmountEUR, AmountPlannedEUR
+Amounts in EUR
+
+VATPercent
+VAT percentage
+
+DistExpenseAmount
+Distributed expense amount
+Date Submodel
+InvoiceDate
+Invoice date
+
+DueDate
+Payment due date
+
+BillingDate
+Billing date
+
+BillingDateReal
+Actual billing date
+Classification Submodel
+Category
+Project category
+
+SubCategory
+Sub-category
+
+IsPaid, IsForecast
+Status flags
+
+IsCashflow, IsPnL
+Reporting flags
+
+IsOverheadExpense
+Overhead flag
+
+IsSubcontractorExpense
+Subcontractor flag
+
+IsCommissionExpense
+Commission flag
+Relationships
+→ Project
+
+
+→ Sales Order
+
+
+→ Budget
+
+Implementation Source: cashflow_lib.php, fin_cashflow table
+3.7 Budget Asset (AAS-BUDGET)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+ID
+Primary Key
+
+Category
+Budget category
+
+SubCategory
+Budget sub-category
+
+Month, Year
+Budget period
+
+Type
+Income/Expense
+Properties
+Amount, AmountEUR
+Budget amounts
+
+VATPercent
+VAT percentage
+
+IsOverheadExpense
+Overhead flag
+
+IsSubcontractorExpense
+Subcontractor flag
+
+Notes
+Additional notes
+Version Submodel
+VersionID
+Version identifier
+
+VersionDate
+Version date
+
+Title
+Version title
+Relationships
+→ Cashflow
+actuals
+
+→ Comments
+
+Implementation Source: budget_lib.php, fin_budget, fin_budget_versions tables
+3.8 Company Capacity Asset (AAS-CAPACITY)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+ID
+Primary Key
+
+Month, Year
+Capacity period
+
+Company
+Legal entity
+Properties
+MaxDays, MaxWorkDays
+Maximum days
+
+MaxHours
+Maximum hours
+
+BillableStaff
+Number of billable staff
+
+OPEXBGN, OPEXEUR
+Operating expenses
+
+DFBGN
+Depreciation & Finance
+Relationships
+→ Employees
+
+
+→ Budget
+
+
+→ Salaries
+
+Implementation Source: company_lib.php, fin_company_capacity table
+3.9 User Asset (AAS-USER)
+Administration Shell Structure:
+Submodel
+Attribute
+Description
+Identification
+UserID
+Primary Key
+
+Username
+User login name
+
+Email
+User email
+Properties
+FullName
+Full name
+
+Role
+Admin/FinanceManager/Accountant/Viewer
+
+Status
+Active/Inactive
+
+LastLogin
+Last login timestamp
+
+PasswordHash
+Encrypted password
+Permissions Submodel
+ModuleAccess[]
+Accessible modules
+
+DataAccess
+Company/Entity filter
+
+ActionPermissions[]
+Allowed actions
+Relationships
+→ Company
+Instance
+
+→ AuditLog
+Actions
+Implementation Source: lib.php, future security_lib.php, user tables
+
+4. Integration Layer Implementation
+4.1 Integration Architecture
+
+4.2 Integration Connectors
+4.2.1 Jira Connector (INT-JIRA)
+Capability
+Implementation
+Project Sync
+SQL Views on Jira DB
+Worklog Import
+Direct DB queries
+Rate Sync
+AO_2D3BEA_RATE table updates
+User Sync
+pm_personnel table population
+Key Tables:
+	•	AO_2D3BEA_FOLIO_CA - Salary/cost data
+	•	AO_2D3BEA_RATE - User rates
+	•	fin_report_hours - Aggregated worklogs
+4.2.2 CRM Connector (INT-CRM)
+Capability
+Implementation
+Sales Order Import
+SQL queries to vTiger DB
+Invoice Data
+Direct DB access
+Customer Data
+SQL views
+Key Tables:
+	•	fin_sales_orders - Sales orders
+	•	fin_sales_order_resources - SO resources
+	•	fin_invoices - Invoice records
+4.2.3 Bank Connector (INT-BANK)
+Capability
+Implementation
+UBB Balance
+PSD2 API (OAuth2) with SSL certificates
+BNB Rates
+REST API with daily updates
+Multi-account
+Consolidated view across accounts
+Multi-currency
+Automatic conversion using BNB rates
+Scheduled Fetch
+Automatic balance updates (3x daily)
+Balance Validation
+Discrepancy detection with alerts
+Historical Tracking
+Balance history for trend analysis
+Key Tables:
+	•	bank_balances - Balance snapshots
+	•	bank_balances_data - Detailed balance data
+	•	bnb_rates - Exchange rates
+4.2.4 Payroll Connector (INT-STIL)
+Capability
+Implementation
+Salary Import
+Excel/CSV import
+Data Validation
+Import validation rules
+EGN Mapping
+Employee matching
+4.2.5 HR System Connector (INT-HR)
+Capability
+Implementation
+Employee Master Data
+Sync employees, status, org structure, cost centers
+Salary Data
+Salaries, benefits, cost to company, history
+Time Off
+Vacation, sick leave, impact on utilization
+4.2.6 Workflow Accounting Connector (INT-WORKFLOW)
+Capability
+Implementation
+Invoice Import
+Import invoices from accounting system
+Expense Import
+Import expenses from accounting system
+Invoice Export
+Export invoices to accounting system
+Categorization
+Automatic category mapping
+4.2.7 Data Exchange Connectors
+Capability
+Implementation
+Excel Import
+Manual and structured data import
+Excel Export
+Report and data export
+CSV Support
+Bulk data exchange
+PDF Export
+Report generation
+4.3 n8n Workflow Specifications
+Workflow
+Trigger
+Actions
+Worklog Daily Sync
+CRON 02:00
+Extract Jira worklogs → Aggregate → Store
+SO Import
+CRON 03:00
+Query CRM → Transform → Upsert
+Balance Fetch
+CRON 07:00, 14:00, 23:00
+Call UBB API → Store balance
+BNB Rate Update
+CRON 09:00
+Fetch BNB API → Store rates
+Project P&L Calc
+Configurable
+Calculate metrics → Update views
+Rate Sync to Jira
+Manual/Monthly
+Read FinPM rates → Update Jira
+Subcontractor Auto-Create
+On new worklog
+Create salary entry
+
+5. Communication Layer Implementation
+5.1 API Architecture
+5.2 Data Exchange Protocols
+Protocol
+Use Case
+Format
+HTTP/HTTPS
+Web UI, External APIs
+JSON/HTML
+SQL
+Database access
+Native
+PSD2
+Banking integration
+JSON
+File
+Manual imports
+Excel/CSV
+5.3 Authentication & Security
+Component
+Mechanism
+Web Application
+.htaccess + Basic Auth
+Database
+PDO with credentials
+Bank API
+OAuth2 + SSL Certificates
+Session
+PHP session management
+5.4 Data Formats
+
+
+{
+  "id": 12345,
+  "type": "Income",
+  "docType": "Invoice",
+  "amount": 5000.00,
+  "amountEUR": 2556.46,
+  "category": "PROJECT-X",
+  "dueDate": "2024-12-31",
+  "isPaid": false,
+  "vatPercent": 20
+}
+
+JSON Example - Cashflow Item:
+
+6. Information Layer Implementation
+6.1 Database Schema Overview
+CORE TABLES
+pm_personnel          
+Employee master data               
+hr_subcontractors     
+Subcontractor profiles             
+hr_subcontractor_rates
+Contract rates                     
+pm_all_projects_and_products
+Project registry            
+
+FINANCIAL TABLES
+fin_cashflow          
+All financial documents            
+fin_budget            
+Budget entries                     
+fin_budget_versions   
+Budget snapshots                   
+fin_invoices          
+Invoice records                    
+fin_sales_orders      
+Sales order data                   
+fin_project_by_month  
+Project monthly data               
+fin_project_pnl       
+Project P&L metrics                
+
+OPERATIONAL TABLES                        
+fin_report_hours     
+Aggregated worklogs      
+fin_company_capacity 
+Monthly capacity/overhead
+bank_balances        
+Bank balance snapshots   
+bank_holidays        
+Holiday calendar         
+
+
+JIRA TABLES (External DB)
+ AO_2D3BEA_FOLIO_CA 
+Salary/cost data per person 
+ AO_2D3BEA_RATE     
+User cost rates             
+
+│
+
+6.2 Key Database Views
+View
+Purpose
+fin_project_pnl
+Project profit & loss calculation
+fin_person_pnl_cached
+Person profitability metrics
+fin_sales_orders_for_import
+SO data ready for budget import
+KPI_*
+Various KPI calculations
+6.3 Stored Procedures & Functions
+Name
+Purpose
+INVOICED_PROJECT_BY_MONTH_FROM_CASHFLOW()
+Calculate invoiced amount
+PROJECT_IS_LTC()
+Check if project is long-term
+PERSON_TYPE()
+Get employee type
+PERSON_STATUS()
+Get employee status
+RATE_COST_PERSON()
+Get person's cost rate
+cashflow_dist()
+Distribute expenses across months
+6.4 Multi-Instance Support
+The system supports multiple legal entities through instance configuration:
+Instance
+Database
+Purpose
+finpm.bgosoftware.com
+jirareport
+BGO Software main
+finpm2.bgosoftware.com
+jirareport_bgo_ventures
+BGO Ventures
+finpm3.bgosoftware.com
+jirareport_jlabs
+J Labs
+finpm4.bgosoftware.com
+jirareport_astra_nova
+AstraNova
+
+7. Functional Layer Implementation
+7.1 Module: Budget & Financial Forecast
+Library: budget_lib.php
+Function
+Description
+GetBudgetCategories()
+Retrieve budget categories by type/year
+GetBudgetedAmountByCategory()
+Get budgeted amount for category
+AddBudgetItem()
+Create new budget entry
+UpdateBudgetItem()
+Modify existing budget
+SaveBudgetVersion()
+Create budget snapshot
+GetBudgetedOverhead()
+Calculate budgeted overhead
+ImportSalesOrdersForBudget()
+Import SO data as budget
+Features:
+	•	Annual budgeting with quarterly breakdown (Q1-Q4)
+	•	Multiple budget versions
+	•	Forecast vs Actual analysis with automatic switching
+	•	Sales Order-based revenue forecasting
+	•	Target tracking with alerts
+	•	Color-coded goal achievement indicators
+	•	Calculate new business needed to meet targets
+	•	Uncovered sales target tracking
+	•	Company P&L dashboard with visual indicators
+7.2 Module: Cashflow Management
+Library: cashflow_lib.php
+Classes:
+	•	CashFlowItem - Individual cashflow document
+	•	CashFlowBalanceItem - Bank balance record
+	•	Cashflow - Aggregation and calculation
+	•	CashFlowDataProvider - Data access layer
+Function
+Description
+GetProjectedBalance()
+Calculate projected balance for date
+GetTotalReceivables()
+Sum of unpaid invoices
+GetTotalDelayedReceivables()
+Sum of overdue invoices
+GetNexBigPayments()
+Upcoming large payments
+AddCashflowExpense()
+Create expense entry
+AddCashflowIncome()
+Create income entry
+CashflowItemSetPaid()
+Mark item as paid
+AddRecurringExpense()
+Create recurring payment series
+Features:
+	•	Real-time balance dashboard
+	•	Historical balance charts
+	•	Document management (Invoices, SO, Credit Notes)
+	•	Document status tracking
+	•	Filtering by category, subcategory, period, type, status
+	•	Alert system for overdue/critical items
+	•	Critical balance level alerts
+	•	Import/Export functionality (Workflow integration)
+	•	Multi-currency support (BGN/EUR display)
+	•	Projected balance calculations
+7.3 Module: Profit & Loss Analysis
+Library: pnl_lib.php, finlib.php
+Function
+Description
+CompanyOrderedAmountByMonth()
+Total ordered amount
+CompanyDirectCostsByMonth()
+Total direct costs
+CompanyCostsOfServiceByMonth()
+Total COS
+CompanySalariesByMonth()
+Total salaries
+CompanyOPEXByMonth()
+Operating expenses
+CompanyTotalCostsByMonth()
+Total costs
+Features:
+	•	Company P&L metrics (Gross, Operating, Net profit)
+	•	Key financial ratios and KPIs
+	•	KPI dashboard (Revenue growth, EBITDA, margins, expense ratios)
+	•	Project P&L analysis with contribution margin
+	•	Project comparison and rankings
+	•	Technology-based profitability (PHP, .NET, Mobile)
+	•	Pie charts for technology distribution
+	•	Person P&L reports with utilization rates
+	•	Revenue attribution per employee
+	•	Period comparisons (MoM, YoY)
+7.4 Module: Projects Management
+Library: project_lib.php
+Function
+Description
+GetProjectsTableFiltered()
+Query projects with filters
+GetProjectDetails()
+Get project metadata
+GetProjectInvoicedByYearAndMonth()
+Invoiced amount
+GetProjectCostOfServiceByYearAndMonth()
+COS calculation
+GetProjectPeopleByYear()
+People working on project
+GetProjectHoursByProjectAndMonthAndYear()
+Total project hours
+Features:
+	•	Project registry with Jira sync
+	•	Project metadata (code, name, client, contract type)
+	•	LTC indicators and special handling
+	•	Project status tracking
+	•	Direct costs/income tracking with manual adjustments
+	•	Link to invoices and expenses
+	•	Performance reports (monthly revenue, costs, profit/loss)
+	•	Cumulative metrics (YTD)
+	•	Profit margin trends
+	•	Multi-year comparison
+	•	Project lifecycle analysis
+	•	ROI calculation
+	•	Multi-project portfolio view and optimization
+	•	Technology tag analysis
+7.5 Module: Salaries Management
+Library: payment_lib.php
+Function
+Description
+GetPaymentsTableFiltered()
+Query salary records
+GetPersonPnl()
+Person profitability data
+UpdatePaymentItem()
+Update salary record
+UpdatePersonOverhead()
+Recalculate overhead allocation
+GetPersonExpensesByProject()
+Person costs per project
+UpdateSalariesOverheadPerMonth()
+Batch overhead update
+SyncSubcontractorRates()
+Sync rates from HR
+Features:
+	•	STIL integration for salary import
+	•	Salary slip data import (net/gross breakdown)
+	•	Billable vs overhead classification
+	•	Employee type management
+	•	Time tracking integration (Jira)
+	•	Billable hours calculation
+	•	Cost allocation to projects based on logged time
+	•	Overhead management and distribution
+	•	Department/project distribution
+	•	Employee P&L with profitability metrics
+	•	Cost to company calculation
+	•	Related Sales Orders view
+	•	Project assignment visibility
+	•	Validation and alerts (missing entries, unusual patterns)
+7.6 Module: Subcontractors Management
+Library: subcontractors_lib.php
+Function
+Description
+GetSubcontractors()
+Query subcontractor list
+GetSubcontractor()
+Get subcontractor details
+GetSubcontractorBudgets()
+Contract rate history
+GetSubcontractorCostRate()
+Current cost rate
+GetSubcontractorLoggedHours()
+Monthly logged hours
+GetSubcontractorsTotalProjectedCost()
+Total projected costs
+UpdateSubcontractorJIRAFolioRates()
+Sync rates to Jira
+Features:
+	•	Subcontractor registry with contact information
+	•	Contract terms and rate cards
+	•	Payment terms and status tracking
+	•	Subcontractor profiles with work history
+	•	Performance metrics
+	•	Cost history
+	•	Related projects view
+	•	Cost projections (monthly)
+	•	Budget vs actual comparison
+	•	Cashflow impact analysis
+	•	Payment management (time-based vs fixed price)
+	•	Invoice matching
+	•	Jira integration (auto-create, rate sync, worklog extraction)
+	•	Automatic time calculation
+	•	Performance history
+7.7 Module: Company OPEX & Distribution
+Library: company_lib.php
+Function
+Description
+GetCompanyCapacityRecords()
+Monthly capacity data
+UpdateCompanyItem()
+Update capacity record
+GetOverheadActuals()
+Calculate actual overhead
+UpdateOverhead()
+Update overhead from cashflow
+LoggedHoursBillableEmployees()
+Total billable hours
+Features:
+	•	OPEX management by category (rent, utilities, software, marketing, administrative)
+	•	Distribution factor configuration
+	•	Custom distribution models
+	•	Company metrics calculation
+	•	Optimization opportunities identification
+	•	Monthly closing process
+	•	Audit trail
+7.8 Module: User Management & Security
+Library: lib.php (authentication), future security_lib.php
+Function
+Description
+AuthenticateUser()
+Secure login with password policies
+CheckPermissions()
+Role-based access control
+LogUserAction()
+Audit trail logging
+SwitchInstance()
+Multi-entity instance switching
+Features:
+	•	Authentication
+	•	Secure login with password policies
+	•	Session management with timeout
+	•	SSO/Active Directory integration (planned)
+	•	Authorization
+	•	Role-Based Access Control (RBAC)
+	•	Predefined roles: Admin, Finance Manager, Accountant, Viewer
+	•	Module-level access control
+	•	Data-level access (entity/company filtering)
+	•	Multi-Instance Support
+	•	Multiple legal entities
+	•	Complete data separation
+	•	Easy instance switching
+	•	Audit & Compliance
+	•	All user actions logged with timestamps
+	•	Change history tracking
+	•	User activity reports
+7.9 Module: Reports & Visualization
+Library: Various *_lib.php files, ApexCharts integration
+Function
+Description
+RenderTable()
+Dynamic HTML table rendering
+ToChartAxisData()
+Prepare data for ApexCharts
+ExportToExcel()
+Excel export functionality
+GeneratePDF()
+PDF report generation
+Features:
+	•	Standard Reports
+	•	P&L Reports (Company, Project, Person)
+	•	Cashflow Reports
+	•	Budget vs Actual
+	•	Project Profitability
+	•	Employee Utilization
+	•	Charts & Visualizations
+	•	Line charts (revenue trends, margins)
+	•	Bar charts (budget vs actual, comparisons)
+	•	Pie charts (revenue distribution, technology split)
+	•	Area charts (cumulative analysis)
+	•	Export Capabilities
+	•	Excel (XLSX)
+	•	CSV
+	•	PDF
+	•	API for custom integrations
+	•	Dashboard Builder
+	•	Configurable widgets
+	•	Real-time data refresh
+	•	Custom color themes
+	•	Scheduled Reports
+	•	Automatic report generation
+	•	Email distribution
+	•	Pre-built and custom templates
+	•	Approval Workflows
+	•	Multi-level approval for critical actions
+	•	Budget approval process
+	•	Expense approval routing
+7.10 Module: AI Functionalities (Phase 3)
+Library: Python-based services via FastAPI
+AI Models:
+Model
+Description
+Business Value
+Revenue Forecasting
+Historical data-based prediction
+Early warning for at-risk projects
+Cashflow Prediction
+Payment pattern analysis
+Predict customer payment behavior
+Expense Categorization
+Automated classification
+Reduce manual categorization
+Duplicate Detection
+Transaction matching
+Prevent double entries
+Budget Anomaly Detection
+Variance analysis
+Flag unusual spending patterns
+Budget Recommendations
+Optimization suggestions
+Improve budget accuracy
+Employee Utilization
+Billable hours prediction
+Optimize team composition
+Fraud Prevention
+Unusual transaction monitoring
+Risk mitigation
+Features:
+	•	AI-powered revenue forecasting
+	•	Intelligent cashflow prediction
+	•	Automated expense categorization
+	•	Duplicate transaction detection
+	•	Budget anomaly detection
+	•	Intelligent budget recommendations
+	•	Budget vs Actual insights
+	•	Predictive employee utilization
+	•	Team composition optimization
+	•	Anomaly detection & fraud prevention
+
+8. Business Layer Implementation
+8.1 Business Rules Engine
+Cost Allocation Rules
+// Overhead distribution based on logged hours
+$overhead = $overhead_total * ($person_logged_hours / $total_billable_hours);
+$overhead_per_hour = $overhead / $logged_hours;
+
+// Hourly rate calculation
+$CRBGN = $GTO / $logged_hours;  // Including overhead
+$RDCH = $ZTO / $logged_hours;   // Without overhead (COS)
+Forecasting Rules
+// LTC project forecasting
+if (ProjectIsLTC($JIRA_KEY)) {
+    $forecast = average_of_last_n_months_revenue();
+}
+
+// Sales Order without invoice = forecast
+if ($docType == 'SalesOrder' && !has_invoice($salesorderid)) {
+    $isForecast = true;
+}
+
+
+8.2 KPI Definitions
+KPI
+Formula
+Implementation
+Revenue Growth
+(Current - Previous) / Previous
+Year-over-year calculation
+Gross Margin
+(Revenue - COGS) / Revenue
+Project P&L view
+Utilization
+Billable Hours / Available Hours
+fin_report_hours query
+Operating Margin
+Operating Profit / Revenue
+Company P&L
+DSO
+(Receivables / Revenue) × Days
+Cashflow analysis
+8.3 Validation Rules
+Rule
+Trigger
+Action
+Missing Salary Entry
+Worklog without salary
+Alert notification
+Overdue Invoice
+Due date passed
+Dashboard highlight
+Budget Exceeded
+Actual > Budget
+Warning indicator
+Missing Worklogs
+No logs for active resource
+Validation error
+
+9. Technology Stack
+9.1 Backend
+Component
+Technology
+Language
+PHP 5.6+
+Database
+MySQL/MariaDB
+Automation
+n8n workflow platform
+APIs
+REST (external), SQL (internal)
+9.2 Frontend
+Component
+Technology
+Markup
+HTML5/CSS3
+JavaScript
+jQuery 3.4
+Framework
+Bootstrap 4
+Data Tables
+jQuery DataTables
+Charts
+ApexCharts
+9.3 Infrastructure
+Component
+Technology
+Web Server
+Apache/Nginx
+Security
+SSL/TLS, .htaccess
+Authentication
+Basic Auth (current), SSO (planned)
+9.4 AI/ML Stack (Phase 3)
+Component
+Technology
+Language
+Python 3.x
+Data Processing
+Pandas/NumPy
+API Framework
+FastAPI
+
+10. Implementation Approach
+10.1 Phase Overview
+
+PHASE 1: Core Modules & Integrations (3-4 months)           
+	•	Budget & Forecast Module                                  
+	•	Cashflow Management Module                              
+	•	Projects Module                                           
+	•	Salaries Module                                          
+	•	Subcontractors Module                                      
+	•	Core Integrations (Jira, CRM, Banks)                      
+
+ 
+PHASE 2: Advanced Reports & Dashboards (2-3 months)         
+	•	P&L Analysis Module        
+	•	OPEX & Distribution Module 
+	•	Advanced Dashboards        
+	•	Export Capabilities        
+
+
+PHASE 3: AI Functionalities MVP (3-4 months)                
+	•	Revenue Forecasting           
+	•	Cashflow Prediction           
+	•	Anomaly Detection             
+	•	Budget Recommendations         
+
+PHASE 4: Optimization & Enhancement (Ongoing)               
+	•	AI Model Improvement      
+	•	Performance Optimization  
+	•	Feature Enhancements       
+
+10.2 Deliverables per Phase
+Phase 1 Deliverables
+	•	Functional modules (Budget, Cashflow, Projects, Salaries, Subcontractors)
+	•	User Management & Security module (basic)
+	•	Integration connectors (Jira, CRM, UBB, BNB, STIL, HR)
+	•	n8n workflows for automation
+	•	Basic dashboards
+	•	User documentation
+Phase 2 Deliverables
+	•	P&L analysis module
+	•	OPEX management module
+	•	Reports & Visualization module
+	•	Advanced dashboards with charts
+	•	Export functionality (Excel, PDF, CSV)
+	•	Enhanced reporting
+	•	SSO integration
+Phase 3 Deliverables
+	•	AI infrastructure (Python, FastAPI)
+	•	Revenue forecasting model
+	•	Cashflow prediction model
+	•	Expense categorization
+	•	Duplicate detection
+	•	Anomaly detection
+	•	Budget recommendations
+	•	Employee utilization prediction
+	•	Fraud prevention
+
+11. Business Benefits
+11.1 Operational Efficiency
+	•	80% reduction in financial reporting time
+	•	90% automation of data entry processes
+	•	Real-time visibility of financial indicators
+	•	Centralization of all financial data
+11.2 Financial Control
+	•	Cash flow crisis prevention through predictive alerts
+	•	10-20% improvement in project profitability
+	•	15-30% improvement in revenue forecasting accuracy
+	•	Improved working capital management
+11.3 Decision Making
+	•	Data-driven business decisions
+	•	Early warning for financial risks
+	•	Scenario analysis capabilities
+	•	Real-time KPIs and dashboards
+11.4 Compliance & Audit
+	•	Full audit trail on all transactions
+	•	Automatic compliance with accounting standards
+	•	Fraud detection capabilities
+	•	Integration with accounting systems
+11.5 Scalability
+	•	Multi-entity support
+	•	Multi-currency handling
+	•	Flexible integration architecture
+	•	Cloud-ready design
+11.6 Return on Investment
+	•	Payback period: 6-12 months
+	•	Automation savings: 50-100K EUR/year
+	•	Revenue improvement potential: 3-5%
+	•	Cost reduction potential: 3-8%
+
+12. Conclusion
+FinPM, structured according to the RAMI 4.0 reference architecture, provides a comprehensive solution for financial management in project-based companies.
+Key Advantages
+	•	RAMI 4.0 Compliance
+	•	Standardized architecture layers
+	•	Clear separation of concerns
+	•	Scalable and extensible design
+	•	Asset Administration Shell (AAS)
+	•	Well-defined business objects
+	•	Consistent data models
+	•	Interoperability ready
+	•	Integration Architecture
+	•	n8n-based automation
+	•	Multi-system connectivity
+	•	Real-time data synchronization
+	•	Specialized for Project-Based Business
+	•	Deep Jira integration
+	•	Project profitability tracking
+	•	Resource cost allocation
+	•	Local Market Support
+	•	BGN currency and BNB rates
+	•	Local accounting integration
+	•	STIL payroll support
+	•	AI-Enhanced Analytics
+	•	AI-powered forecasting and analytics
+	•	Predictive insights for decision making
+	•	Automated anomaly detection
+Competitive Advantages
+	•	Specialized solution for project-based business
+	•	Deep integration with project management tools (Jira)
+	•	AI-enhanced forecasting & analytics
+	•	Local market support (BGN, local accounting, BNB integration)
+	•	Multi-entity and multi-currency support
+	•	Automates critical financial processes
+	•	Real-time visibility into financial performance
+	•	Data-driven decision support
+	•	Intelligent platform that predicts trends, optimizes processes, and recommends improvements
+

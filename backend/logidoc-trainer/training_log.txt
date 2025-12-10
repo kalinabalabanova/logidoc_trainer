@@ -1,0 +1,967 @@
+
+============================================================
+Starting batch processing: 20 files
+Started at: 2025-12-10 10:50:21
+============================================================
+
+
+------------------------------------------------------------
+[1/20] File [2015 04 22 HARP HRA Approval Changes2 Requirements Catalogue v1.01 APPROVED.xlsx] processing started
+------------------------------------------------------------
+  1. File type: .xlsx
+  2. File content loaded
+     size_mb: 0.06
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: requirements_catalogue
+     confidence: 95%
+  5. Using existing template
+     template_id: f3c5df15...
+     document_type: requirements_catalogue
+  6. Extracted 23 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 12
+     canonical_fields: 13
+     custom_fields: 2
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 24636273-40e8-4e96-8b40-579255a9815e
+     filename: 2015 04 22 HARP HRA Approval Changes2 Requirements Catalogue v1.01 APPROVED.xlsx
+     template_id: f3c5df15...
+     extracted_fields: 12
+     canonical_fields: 13
+     custom_fields: 2
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: f3c5df15-4ab8-4968-8e8f-baf8d198825e
+     document_type: requirements_catalogue
+     custom_fields_added: 2
+     fields_list: [criteria, assumptions]
+  10. Custom fields tracked for promotion
+     fields: criteria, assumptions
+     document_type: requirements_catalogue
+  11. File [2015 04 22 HARP HRA Approval Changes2 Requirements Catalogue v1.01 APPROVED.xlsx] processed successfully
+     Duration: 11.99s
+     Tokens used: 4710
+------------------------------------------------------------
+
+------------------------------------------------------------
+[2/20] File [2015 04 23 HARP E-Submit IRAS Form Requirements Catalogue v1 02 APPROVED.xlsx] processing started
+------------------------------------------------------------
+  1. File type: .xlsx
+  2. File content loaded
+     size_mb: 0.12
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: requirements_catalogue
+     confidence: 95%
+  5. Using existing template
+     template_id: f3c5df15...
+     document_type: requirements_catalogue
+  6. Extracted 23 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 12
+     canonical_fields: 13
+     custom_fields: 2
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 52483cfc-1e10-46e5-9f48-dc994b972ee6
+     filename: 2015 04 23 HARP E-Submit IRAS Form Requirements Catalogue v1 02 APPROVED.xlsx
+     template_id: f3c5df15...
+     extracted_fields: 12
+     canonical_fields: 13
+     custom_fields: 2
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: f3c5df15-4ab8-4968-8e8f-baf8d198825e
+     document_type: requirements_catalogue
+     custom_fields_added: 2
+     fields_list: [status_ids, assumptions]
+  10. Custom fields tracked for promotion
+     fields: status_ids, assumptions
+     document_type: requirements_catalogue
+  11. File [2015 04 23 HARP E-Submit IRAS Form Requirements Catalogue v1 02 APPROVED.xlsx] processed successfully
+     Duration: 11.85s
+     Tokens used: 7987
+------------------------------------------------------------
+
+------------------------------------------------------------
+[3/20] File [2015 04 23 IRAS  E-Submit IRAS Form Requirements Catalogue v1 02 APPROVED.xlsx] processing started
+------------------------------------------------------------
+  1. File type: .xlsx
+  2. File content loaded
+     size_mb: 0.25
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: requirements_catalogue
+     confidence: 95%
+  5. Using existing template
+     template_id: f3c5df15...
+     document_type: requirements_catalogue
+  6. Extracted 23 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 13
+     canonical_fields: 13
+     custom_fields: 3
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: ff3a9736-1aea-4257-b55f-04a3b033c6db
+     filename: 2015 04 23 IRAS  E-Submit IRAS Form Requirements Catalogue v1 02 APPROVED.xlsx
+     template_id: f3c5df15...
+     extracted_fields: 13
+     canonical_fields: 13
+     custom_fields: 3
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: f3c5df15-4ab8-4968-8e8f-baf8d198825e
+     document_type: requirements_catalogue
+     custom_fields_added: 3
+     fields_list: [assumptions, criteria, status_ids]
+  10. Custom fields tracked for promotion
+     fields: assumptions, criteria, status_ids
+     document_type: requirements_catalogue
+  11. File [2015 04 23 IRAS  E-Submit IRAS Form Requirements Catalogue v1 02 APPROVED.xlsx] processed successfully
+     Duration: 13.42s
+     Tokens used: 9418
+------------------------------------------------------------
+
+------------------------------------------------------------
+[4/20] File [2015 04 23 IRAS Form Requirements Catalogue v2 03 APPROVED.xlsx] processing started
+------------------------------------------------------------
+  1. File type: .xlsx
+  2. File content loaded
+     size_mb: 1.39
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: requirements_catalogue
+     confidence: 95%
+  5. Using existing template
+     template_id: f3c5df15...
+     document_type: requirements_catalogue
+  6. Extracted 23 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 12
+     canonical_fields: 13
+     custom_fields: 2
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 97461695-ebba-40b7-9261-ef3035ef5fa9
+     filename: 2015 04 23 IRAS Form Requirements Catalogue v2 03 APPROVED.xlsx
+     template_id: f3c5df15...
+     extracted_fields: 12
+     canonical_fields: 13
+     custom_fields: 2
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: f3c5df15-4ab8-4968-8e8f-baf8d198825e
+     document_type: requirements_catalogue
+     custom_fields_added: 2
+     fields_list: [project_name, assumptions]
+  10. Custom fields tracked for promotion
+     fields: project_name, assumptions
+     document_type: requirements_catalogue
+  11. File [2015 04 23 IRAS Form Requirements Catalogue v2 03 APPROVED.xlsx] processed successfully
+     Duration: 15.36s
+     Tokens used: 11144
+------------------------------------------------------------
+
+------------------------------------------------------------
+[5/20] File [2015 12 02 Mismatch Scenarios v 1 00 DRAFT.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.03
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: requirements_catalogue
+     confidence: 95%
+  5. Using existing template
+     template_id: f3c5df15...
+     document_type: requirements_catalogue
+  6. Extracted 24 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 13
+     canonical_fields: 13
+     custom_fields: 8
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 9d76ea9e-d71c-4728-94f1-1a29452c9ec3
+     filename: 2015 12 02 Mismatch Scenarios v 1 00 DRAFT.docx
+     template_id: f3c5df15...
+     extracted_fields: 13
+     canonical_fields: 13
+     custom_fields: 8
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: f3c5df15-4ab8-4968-8e8f-baf8d198825e
+     document_type: requirements_catalogue
+     custom_fields_added: 8
+     fields_list: [universal_option, scenario_1_options, scenario_2_options...]
+  10. Custom fields tracked for promotion
+     fields: universal_option, scenario_1_options, scenario_2_options, scenario_3_options, scenario_4_options ... (+3 more)
+     document_type: requirements_catalogue
+  11. File [2015 12 02 Mismatch Scenarios v 1 00 DRAFT.docx] processed successfully
+     Duration: 13.29s
+     Tokens used: 7539
+------------------------------------------------------------
+
+------------------------------------------------------------
+[6/20] File [AuthorisationAPPLICATION.doc] processing started
+------------------------------------------------------------
+  1. File type: .doc
+  2. File content loaded
+     size_mb: 0.46
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: application_form
+     confidence: 95%
+  5. Using existing template
+     template_id: 73a3940f...
+     document_type: application_form
+  6. Extracted 14 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 0
+     canonical_fields: 8
+     custom_fields: 0
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 51a62b58-1d8f-4097-8dfa-0ed89aa9b1f3
+     filename: AuthorisationAPPLICATION.doc
+     template_id: 73a3940f...
+     extracted_fields: 0
+     canonical_fields: 8
+     custom_fields: 0
+     registry_version: v1.0
+  9. File [AuthorisationAPPLICATION.doc] processed successfully
+     Duration: 2.75s
+     Tokens used: 964
+------------------------------------------------------------
+
+------------------------------------------------------------
+[7/20] File [AuthorisationAPPLICATION.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.40
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: application_form
+     confidence: 95%
+  5. Using existing template
+     template_id: 73a3940f...
+     document_type: application_form
+  6. Extracted 14 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 10
+     canonical_fields: 8
+     custom_fields: 6
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 1bf353b4-1738-4e21-b24d-8c18c2393510
+     filename: AuthorisationAPPLICATION.docx
+     template_id: 73a3940f...
+     extracted_fields: 10
+     canonical_fields: 8
+     custom_fields: 6
+     registry_version: v1.0
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 73a3940f-be7e-4ec9-aa4b-febbc735649f
+     document_type: application_form
+     custom_fields_added: 6
+     fields_list: [contact_name, contact_tel, contact_email...]
+  10. Custom fields tracked for promotion
+     fields: contact_name, contact_tel, contact_email, ip_ranges, application_urls ... (+1 more)
+     document_type: application_form
+  11. File [AuthorisationAPPLICATION.docx] processed successfully
+     Duration: 9.44s
+     Tokens used: 5426
+------------------------------------------------------------
+
+------------------------------------------------------------
+[8/20] File [B RoadMap Requirments 2020 08 06.xlsx] processing started
+------------------------------------------------------------
+  1. File type: .xlsx
+  2. File content loaded
+     size_mb: 0.07
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: requirements_catalogue
+     confidence: 95%
+  5. Using existing template
+     template_id: f3c5df15...
+     document_type: requirements_catalogue
+  6. Extracted 27 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 4
+     canonical_fields: 13
+     custom_fields: 1
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: c1d79f6d-1c1a-4c8d-b64d-3d51c7f5b858
+     filename: B RoadMap Requirments 2020 08 06.xlsx
+     template_id: f3c5df15...
+     extracted_fields: 4
+     canonical_fields: 13
+     custom_fields: 1
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: f3c5df15-4ab8-4968-8e8f-baf8d198825e
+     document_type: requirements_catalogue
+     custom_fields_added: 1
+     fields_list: [steps]
+  10. Custom fields tracked for promotion
+     fields: steps
+     document_type: requirements_catalogue
+  11. File [B RoadMap Requirments 2020 08 06.xlsx] processed successfully
+     Duration: 11.24s
+     Tokens used: 8421
+------------------------------------------------------------
+
+------------------------------------------------------------
+[9/20] File [Contract reduction risk assessment.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.08
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 41 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 12
+     canonical_fields: 13
+     custom_fields: 11
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 9b6b54db-9937-4c62-b003-abfbbb5b0a67
+     filename: Contract reduction risk assessment.docx
+     template_id: 5c127cb6...
+     extracted_fields: 12
+     canonical_fields: 13
+     custom_fields: 11
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 11
+     fields_list: [systems, planned_resources, savings_50k...]
+  10. Custom fields tracked for promotion
+     fields: systems, planned_resources, savings_50k, savings_100k, savings_150k ... (+6 more)
+     document_type: report
+  11. File [Contract reduction risk assessment.docx] processed successfully
+     Duration: 14.63s
+     Tokens used: 8843
+------------------------------------------------------------
+
+------------------------------------------------------------
+[10/20] File [HRA Analytics PID SHARED APPROVED Aug 2017.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.11
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 42 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 15
+     canonical_fields: 13
+     custom_fields: 12
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 446a3605-8771-4d5a-ae01-4a73e34a767c
+     filename: HRA Analytics PID SHARED APPROVED Aug 2017.docx
+     template_id: 5c127cb6...
+     extracted_fields: 15
+     canonical_fields: 13
+     custom_fields: 12
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 12
+     fields_list: [background, objectives, business_requirement...]
+  10. Custom fields tracked for promotion
+     fields: background, objectives, business_requirements, approach, options ... (+7 more)
+     document_type: report
+  11. File [HRA Analytics PID SHARED APPROVED Aug 2017.docx] processed successfully
+     Duration: 14.72s
+     Tokens used: 8014
+------------------------------------------------------------
+
+------------------------------------------------------------
+[11/20] File [HRA Analytics Proposal - BGO Software 1.0.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.24
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 42 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 10
+     canonical_fields: 13
+     custom_fields: 5
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 182a97f4-e4cb-44de-b4fc-7cc46b698113
+     filename: HRA Analytics Proposal - BGO Software 1.0.docx
+     template_id: 5c127cb6...
+     extracted_fields: 10
+     canonical_fields: 13
+     custom_fields: 5
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 5
+     fields_list: [business_requirement, use_cases, phases...]
+  10. Custom fields tracked for promotion
+     fields: business_requirements, use_cases, phases, cost_estimates, reference_numbers
+     document_type: report
+  11. File [HRA Analytics Proposal - BGO Software 1.0.docx] processed successfully
+     Duration: 11.46s
+     Tokens used: 5754
+------------------------------------------------------------
+
+------------------------------------------------------------
+[12/20] File [Proposal for request of assistance HRA Aug 2017.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.02
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 42 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 9
+     canonical_fields: 13
+     custom_fields: 6
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 4d309ace-e394-43c9-81fe-0e250831f56f
+     filename: Proposal for request of assistance HRA Aug 2017.docx
+     template_id: 5c127cb6...
+     extracted_fields: 9
+     canonical_fields: 13
+     custom_fields: 6
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 6
+     fields_list: [background, scope, milestones...]
+  10. Custom fields tracked for promotion
+     fields: background, scope, milestones, associated_documents, it_provider ... (+1 more)
+     document_type: report
+  11. File [Proposal for request of assistance HRA Aug 2017.docx] processed successfully
+     Duration: 7.99s
+     Tokens used: 3416
+------------------------------------------------------------
+
+------------------------------------------------------------
+[13/20] File [BGO CCN 00220190228HRA signed - all signed.pdf] processing started
+------------------------------------------------------------
+  1. File type: .pdf
+  2. File content loaded
+     size_mb: 1.27
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: contract
+     confidence: 95%
+  5. Using existing template
+     template_id: 4c7df836...
+     document_type: contract
+  6. Extracted 12 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 9
+     canonical_fields: 12
+     custom_fields: 1
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 43335ff5-d2d6-48d9-b2e2-485be30250c2
+     filename: BGO CCN 00220190228HRA signed - all signed.pdf
+     template_id: 4c7df836...
+     extracted_fields: 9
+     canonical_fields: 12
+     custom_fields: 1
+     registry_version: v1.3
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 4c7df836-c1e7-421b-8320-ead25697e9b1
+     document_type: contract
+     custom_fields_added: 1
+     fields_list: [originator]
+  10. Custom fields tracked for promotion
+     fields: originator
+     document_type: contract
+  11. File [BGO CCN 00220190228HRA signed - all signed.pdf] processed successfully
+     Duration: 12.43s
+     Tokens used: 8939
+------------------------------------------------------------
+
+------------------------------------------------------------
+[14/20] File [BGO CCN 00220190228HRA signed - all.pdf] processing started
+------------------------------------------------------------
+  1. File type: .pdf
+  2. File content loaded
+     size_mb: 1.17
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: contract
+     confidence: 95%
+  5. Using existing template
+     template_id: 4c7df836...
+     document_type: contract
+  6. Extracted 13 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 10
+     canonical_fields: 12
+     custom_fields: 1
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 2e0bf33b-01bb-486b-85b4-b303e003fe8d
+     filename: BGO CCN 00220190228HRA signed - all.pdf
+     template_id: 4c7df836...
+     extracted_fields: 10
+     canonical_fields: 12
+     custom_fields: 1
+     registry_version: v1.3
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 4c7df836-c1e7-421b-8320-ead25697e9b1
+     document_type: contract
+     custom_fields_added: 1
+     fields_list: [originator]
+  10. Custom fields tracked for promotion
+     fields: originator
+     document_type: contract
+  11. File [BGO CCN 00220190228HRA signed - all.pdf] processed successfully
+     Duration: 10.17s
+     Tokens used: 8963
+------------------------------------------------------------
+
+------------------------------------------------------------
+[15/20] File [BGO CCN January 2019 v1.1.3 - sent to Gaynor 12th Feb.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.40
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: contract
+     confidence: 95%
+  5. Using existing template
+     template_id: 4c7df836...
+     document_type: contract
+  6. Extracted 13 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 10
+     canonical_fields: 12
+     custom_fields: 1
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: da129cd0-448a-4d9b-8139-ab7eba2dd446
+     filename: BGO CCN January 2019 v1.1.3 - sent to Gaynor 12th Feb.docx
+     template_id: 4c7df836...
+     extracted_fields: 10
+     canonical_fields: 12
+     custom_fields: 1
+     registry_version: v1.3
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 4c7df836-c1e7-421b-8320-ead25697e9b1
+     document_type: contract
+     custom_fields_added: 1
+     fields_list: [originator]
+  10. Custom fields tracked for promotion
+     fields: originator
+     document_type: contract
+  11. File [BGO CCN January 2019 v1.1.3 - sent to Gaynor 12th Feb.docx] processed successfully
+     Duration: 8.70s
+     Tokens used: 4540
+------------------------------------------------------------
+
+------------------------------------------------------------
+[16/20] File [BGO CCN January 2019 v1.1.4 - received from Gaynor 15th Feb.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.39
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: contract
+     confidence: 95%
+  5. Using existing template
+     template_id: 4c7df836...
+     document_type: contract
+  6. Extracted 13 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 10
+     canonical_fields: 12
+     custom_fields: 1
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: f5e6fff7-be25-4366-a582-d608c01824bb
+     filename: BGO CCN January 2019 v1.1.4 - received from Gaynor 15th Feb.docx
+     template_id: 4c7df836...
+     extracted_fields: 10
+     canonical_fields: 12
+     custom_fields: 1
+     registry_version: v1.3
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 4c7df836-c1e7-421b-8320-ead25697e9b1
+     document_type: contract
+     custom_fields_added: 1
+     fields_list: [originator]
+  10. Custom fields tracked for promotion
+     fields: originator
+     document_type: contract
+  11. File [BGO CCN January 2019 v1.1.4 - received from Gaynor 15th Feb.docx] processed successfully
+     Duration: 9.81s
+     Tokens used: 5846
+------------------------------------------------------------
+
+------------------------------------------------------------
+[17/20] File [BGO CCN January 2019 v1.1.5.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.39
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: contract
+     confidence: 95%
+  5. Using existing template
+     template_id: 4c7df836...
+     document_type: contract
+  6. Extracted 13 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 10
+     canonical_fields: 12
+     custom_fields: 1
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 57f45722-9e2c-4d71-bfad-3a55e9b2e9a2
+     filename: BGO CCN January 2019 v1.1.5.docx
+     template_id: 4c7df836...
+     extracted_fields: 10
+     canonical_fields: 12
+     custom_fields: 1
+     registry_version: v1.3
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 4c7df836-c1e7-421b-8320-ead25697e9b1
+     document_type: contract
+     custom_fields_added: 1
+     fields_list: [originator]
+  10. Custom fields tracked for promotion
+     fields: originator
+     document_type: contract
+  11. File [BGO CCN January 2019 v1.1.5.docx] processed successfully
+     Duration: 14.20s
+     Tokens used: 5472
+------------------------------------------------------------
+
+------------------------------------------------------------
+[18/20] File [BGO Service Delivery Report - Apr-May 2017.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.25
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 46 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 13
+     canonical_fields: 13
+     custom_fields: 3
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: ab423a1c-7eb8-4ffb-af86-d0dba2d7db49
+     filename: BGO Service Delivery Report - Apr-May 2017.docx
+     template_id: 5c127cb6...
+     extracted_fields: 13
+     canonical_fields: 13
+     custom_fields: 3
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 3
+     fields_list: [database_sizes, development_resource, cost_estimates]
+  10. Custom fields tracked for promotion
+     fields: database_sizes, development_resources, cost_estimates
+     document_type: report
+  11. File [BGO Service Delivery Report - Apr-May 2017.docx] processed successfully
+     Duration: 13.95s
+     Tokens used: 8702
+------------------------------------------------------------
+
+------------------------------------------------------------
+[19/20] File [BGO Service Delivery Report - Aug-Sep 2017.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.10
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 46 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 12
+     canonical_fields: 13
+     custom_fields: 2
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: 16490633-52c9-4ed9-9c87-50231d423fda
+     filename: BGO Service Delivery Report - Aug-Sep 2017.docx
+     template_id: 5c127cb6...
+     extracted_fields: 12
+     canonical_fields: 13
+     custom_fields: 2
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 2
+     fields_list: [database_sizes, cost_estimates]
+  10. Custom fields tracked for promotion
+     fields: database_sizes, cost_estimates
+     document_type: report
+  11. File [BGO Service Delivery Report - Aug-Sep 2017.docx] processed successfully
+     Duration: 12.26s
+     Tokens used: 8205
+------------------------------------------------------------
+
+------------------------------------------------------------
+[20/20] File [BGO Service Delivery Report - Dec 2016 - Jan 2017.docx] processing started
+------------------------------------------------------------
+  1. File type: .docx
+  2. File content loaded
+     size_mb: 0.22
+  3. Fetched 4 existing document types
+  4. Document type detected
+     document_type: report
+     confidence: 95%
+  5. Using existing template
+     template_id: 5c127cb6...
+     document_type: report
+  6. Extracted 46 known fields from template
+  7. Fields extracted and mapped
+     total_extracted: 13
+     canonical_fields: 13
+     custom_fields: 3
+  8. DB INSERT [document]
+     action: INSERT
+     table: document
+     record_id: dd0ca409-fc0e-4133-a7cc-3504036e6089
+     filename: BGO Service Delivery Report - Dec 2016 - Jan 2017.docx
+     template_id: 5c127cb6...
+     extracted_fields: 13
+     canonical_fields: 13
+     custom_fields: 3
+     registry_version: v1.4
+  9. DB UPDATE [document_template]
+     action: UPDATE
+     table: document_template
+     record_id: 5c127cb6-0233-42a3-b055-7174d5de2e35
+     document_type: report
+     custom_fields_added: 3
+     fields_list: [planned_resources, infrastructure_activ, datacenter_projects]
+  10. Custom fields tracked for promotion
+     fields: planned_resources, infrastructure_activities, datacenter_projects
+     document_type: report
+  11. File [BGO Service Delivery Report - Dec 2016 - Jan 2017.docx] processed successfully
+     Duration: 14.01s
+     Tokens used: 7810
+------------------------------------------------------------
+
+============================================================
+Batch processing complete
+Finished at: 2025-12-10 10:54:15
+  Processed: 20/20
+  Failed: 0
+  Documents stored: 20
+  Total tokens: 140113
+============================================================
+
+
+============================================================
+FIELD PROMOTION CHECK
+============================================================
+
+Found 14 promotion candidates:
+
+  1. Field: originator
+     occurrences: 5
+     document_types: contract
+  2. Field: cost_estimates
+     occurrences: 5
+     document_types: report
+  3. Field: scope
+     occurrences: 4
+     document_types: report
+  4. Field: background
+     occurrences: 4
+     document_types: report
+  5. Field: database_sizes
+     occurrences: 4
+     document_types: report
+  6. Field: objectives
+     occurrences: 3
+     document_types: report
+  7. Field: planned_resources
+     occurrences: 3
+     document_types: report
+  8. Field: outcomes
+     occurrences: 3
+     document_types: report
+  9. Field: stakeholders
+     occurrences: 3
+     document_types: report
+  10. Field: business_requirements
+     occurrences: 3
+     document_types: report
+  11. Field: assumptions
+     occurrences: 5
+     document_types: requirements_catalogue
+  12. Field: status_ids
+     occurrences: 4
+     document_types: requirements_catalogue
+  13. Field: criteria
+     occurrences: 4
+     document_types: requirements_catalogue
+  14. Field: steps
+     occurrences: 3
+     document_types: requirements_catalogue
+
+Promoting fields...
+
+Promotion complete:
+  promoted: 14
+  failed: 0
+
+  1. Promoted [originator]
+     canonical_key: originator
+     status: success
+  2. Promoted [cost_estimates]
+     canonical_key: cost_estimates
+     status: success
+  3. Promoted [scope]
+     canonical_key: scope
+     status: success
+  4. Promoted [background]
+     canonical_key: background
+     status: success
+  5. Promoted [database_sizes]
+     canonical_key: database_sizes
+     status: success
+  6. Promoted [objectives]
+     canonical_key: objectives
+     status: success
+  7. Promoted [planned_resources]
+     canonical_key: planned_resources
+     status: success
+  8. Promoted [outcomes]
+     canonical_key: outcomes
+     status: success
+  9. Promoted [stakeholders]
+     canonical_key: stakeholders
+     status: success
+  10. Promoted [business_requirements]
+     canonical_key: business_requirements
+     status: success
+  11. Promoted [assumptions]
+     canonical_key: assumptions
+     status: success
+  12. Promoted [status_ids]
+     canonical_key: status_ids
+     status: success
+  13. Promoted [criteria]
+     canonical_key: criteria
+     status: success
+  14. Promoted [steps]
+     canonical_key: steps
+     status: success
+
+============================================================
+

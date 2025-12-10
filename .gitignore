@@ -1,0 +1,41 @@
+# Large files
+logs.txt
+*.7z
+HRA/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# Test documents (optional - uncomment if you don't want to upload test files)
+# test_documents/
+# sample_docs/
